@@ -52,6 +52,10 @@ with lib;
       enable = mkDefault true;
       package = pkgs.netbird;
       ui.enable = false;
+      clients.default = {
+        config.ServerSSHAllowed = false;
+        environment.NB_DISABLE_SSH_CONFIG = "true";
+      };
     };
   };
 }
