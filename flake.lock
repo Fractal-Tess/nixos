@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794596438,
-        "narHash": "sha256-PXUoIZScE0qEjRknmv31kD8EdVjCAyq9Ouf48PIy3PU=",
+        "lastModified": 1795640098,
+        "narHash": "sha256-eQkKJ/YWbzO7Hlw+7xeZ+Qpj32cwvRim2NrpcAnXaF0=",
         "owner": "Fractal-Tess",
         "repo": "agent-browser-flake",
-        "rev": "11b15abb848cf362b2c08f4f8e2a7c62a7791833",
+        "rev": "a50c4903d282d88627d3778a6dde878ffce998bf",
         "type": "github"
       },
       "original": {
@@ -89,11 +89,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795030945,
-        "narHash": "sha256-/Jkf4ZiN3welUVY19r0NBcEvmaOEIKzBCKgXrlTqzB4=",
+        "lastModified": 1796414497,
+        "narHash": "sha256-Khuw4bHzqYGyAJ9wuf5FUXU85DnPv+bcQDJDmA+MYcg=",
         "owner": "Fractal-Tess",
         "repo": "claude-code-flake",
-        "rev": "5a4d512078c04b45cebd3121a7fe177c9b5d0496",
+        "rev": "5df17a38641d1fefd4adea6163e95cc83546987f",
         "type": "github"
       },
       "original": {
@@ -129,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795031231,
-        "narHash": "sha256-cHPzHjJD2+wglDG8eJWy1NItjqtpLhGXeB+phIrz6bg=",
+        "lastModified": 1796414897,
+        "narHash": "sha256-+YZYn5a86+db0tn8pzRHmMwUEmRb7uL9Zrmy1w1nvmA=",
         "owner": "Fractal-Tess",
         "repo": "codex-flake",
-        "rev": "760a568e86fbd4440532185665c08f36175341c1",
+        "rev": "f986341958eed78ac85a217a31f00bf61174b68c",
         "type": "github"
       },
       "original": {
@@ -227,11 +227,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1794945197,
-        "narHash": "sha256-7jKGy3OmTy5ZbVdYeM4Nc7Ehc7cIJWO5KPjovQFT+zQ=",
+        "lastModified": 1796596935,
+        "narHash": "sha256-R7weAtkMxRUs/DYTDRu3z5N7FqYHXt5A5WgHVhgFsSE=",
         "owner": "Fractal-Tess",
         "repo": "gitadel",
-        "rev": "fa0843d770f26d9a9b765a7540de541e651b0615",
+        "rev": "9fce6bef3ca0a201c49a939461f3a604b8933d45",
         "type": "github"
       },
       "original": {
@@ -249,11 +249,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1795047347,
-        "narHash": "sha256-7TDPN9uXiLnUCuMaA9dfPf7WgMDhQZxEhRqz8Ll0rpE=",
+        "lastModified": 1796040321,
+        "narHash": "sha256-ylMiwnwA4fvlbAjr3uiYPVh7TharzTAmR2pOrTvywBc=",
         "owner": "yuezk",
         "repo": "GlobalProtect-openconnect",
-        "rev": "dc1376dbac452275f75336750e25565936045c81",
+        "rev": "fe3125ec61820b126deaf76eff2791efcd143edf",
         "type": "github"
       },
       "original": {
@@ -269,11 +269,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794963576,
-        "narHash": "sha256-+CPrP74GDJ63f7bgEFC9Av4hbxc7K9WUNv1ZVRifRe8=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2b13c9cb3aa20653e6f8ee0b7f8331a53ea9b0a9",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -289,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794796119,
-        "narHash": "sha256-IZDfP2/AKnLkBods1Myahhkn15cRZZuIxsA3twDQmNs=",
+        "lastModified": 1795122678,
+        "narHash": "sha256-djJ1o+meBpyx561gyyurcULPTtSpJ/Dd7UzV9QtJcXw=",
         "owner": "Fractal-Tess",
         "repo": "immich-flake",
-        "rev": "f2557ffd3b766c3b4d5ef6d117e04833d6e70de7",
+        "rev": "f0f75daef853730ba23ede8aac071520d8e85567",
         "type": "github"
       },
       "original": {
@@ -348,11 +348,11 @@
         "nvchad-starter": "nvchad-starter"
       },
       "locked": {
-        "lastModified": 1794666961,
-        "narHash": "sha256-WiBE1SzgZxOD4mQs9QPGY7rs0E4jZidbjYG7GVaWwxE=",
+        "lastModified": 1795280967,
+        "narHash": "sha256-zwhC9NyFqO0JuVlAJehac14qlGXf0Fa4pyHsFiDwJAc=",
         "owner": "nix-community",
         "repo": "nix4nvchad",
-        "rev": "a44de4029d18d0c41b59124cf0189e1718d71b20",
+        "rev": "f234ac12bfa6954c308eacfcf1d8de5773831059",
         "type": "github"
       },
       "original": {
@@ -379,11 +379,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1794840529,
-        "narHash": "sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS+mabtfP0=",
+        "lastModified": 1795217999,
+        "narHash": "sha256-Z5mAFcY8XTAaWe+RwTchz4Fx1gwaeQ2WD8A8bKX7njY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e21fec321d73511849707a7585e4ea155ee4bf40",
+        "rev": "680275f0bb6afce84fbac3e75fc47c5f2272400b",
         "type": "github"
       },
       "original": {
@@ -395,11 +395,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1794890597,
-        "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -480,11 +480,11 @@
         "source": "source"
       },
       "locked": {
-        "lastModified": 1795031962,
-        "narHash": "sha256-bNQq/cXja0SOlKaPxguGYfJFy8q0nebHC9jHT8NWOno=",
+        "lastModified": 1796415678,
+        "narHash": "sha256-MiQq8HxWXkJ+lvbgNjMFRGZlQcXXazyCIwz+aHMlokU=",
         "owner": "Fractal-Tess",
         "repo": "open-design-flake",
-        "rev": "f2c1038fa23d5bc62ab4d9330c3d0f754f6b6ff0",
+        "rev": "7da78b58c11b980130152690a998b214d7be35b1",
         "type": "github"
       },
       "original": {
@@ -498,11 +498,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795645149,
-        "narHash": "sha256-IXneSTNNEg1sqVpIl85mFllX00Cmlw8c+1ALvEqQY/k=",
+        "lastModified": 1795730878,
+        "narHash": "sha256-ytp1chdjcXGvoNiKRcDGy2Fxq7xbCuLEXy33AMZh1iU=",
         "ref": "refs/heads/main",
-        "rev": "32285fa941647aa37ccbc209a1159bd0c7e9d635",
-        "revCount": 74,
+        "rev": "f648f95f0eb48eef8bdf5d07e27242b8995ad6a4",
+        "revCount": 80,
         "type": "git",
         "url": "ssh://git@vd.netbird.cloud:2222/fractal-tess/oxevu.git"
       },
@@ -521,11 +521,11 @@
         "tomlplusplus": "tomlplusplus"
       },
       "locked": {
-        "lastModified": 1794220034,
-        "narHash": "sha256-28c6vKDOL1TmDbHDyBCZd5KAYUCV+42RTTYt2S+7HzQ=",
+        "lastModified": 1796050092,
+        "narHash": "sha256-Kc5BIEwyO8G9L5F5hHyMMQyJtKMorIC5qNUxce1WHpU=",
         "owner": "PolyMC",
         "repo": "PolyMC",
-        "rev": "2847caeca83ed596500f8d688f45df6b72f2960c",
+        "rev": "3235d919a272adf8f32041c7583530c7497c2e8d",
         "type": "github"
       },
       "original": {
@@ -557,11 +557,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794792918,
-        "narHash": "sha256-DxrQGMX3mOo0UGf9O5N8xx9lbCamPZuYILyl1nO2p9Y=",
+        "lastModified": 1796085465,
+        "narHash": "sha256-AJF9fKDmaZpUaful0x971p0ZHmcO+F306akxgQuEjJU=",
         "owner": "Fractal-Tess",
         "repo": "rea-flake",
-        "rev": "46e10499d45175a6be2cfa355bd063971c33040f",
+        "rev": "550695589501fef89d35c888ce544cbf2dd80701",
         "type": "github"
       },
       "original": {
@@ -576,11 +576,11 @@
         "source": "source_2"
       },
       "locked": {
-        "lastModified": 1793188792,
-        "narHash": "sha256-Bxo4laQN+ID3+onSpUEkVClniQe8hNs9ZORyvwbCl2s=",
+        "lastModified": 1796587326,
+        "narHash": "sha256-SRcdRwNTvSheuwzHu+zPU19Yh/9z7ayR9gS6mB2eCec=",
         "owner": "Fractal-Tess",
         "repo": "responsively-flake",
-        "rev": "3d82139abd976307719676600e879690e3e38dda",
+        "rev": "af1dc1ac08f54a4211df4067493bd36a8e1be026",
         "type": "github"
       },
       "original": {
@@ -766,11 +766,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794866654,
-        "narHash": "sha256-Y28AMB8lyKjASdJ0BVsR2AqR1cUsVuo8RVVpzHoECho=",
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
         "owner": "Mic92",
         "repo": "sops-nix",
-        "rev": "7c637afdccdf9bcf35c4a2d67b58a77c1fd843a4",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
         "type": "github"
       },
       "original": {
@@ -783,11 +783,11 @@
     "source": {
       "flake": false,
       "locked": {
-        "lastModified": 1794989922,
-        "narHash": "sha256-8DGV0gxfild6Cn/Whxsg1uCMHUx2dQ10OIFfmPPPi5k=",
+        "lastModified": 1796311998,
+        "narHash": "sha256-TIke/0aB4mz56VOGHbBAUO+QvCCiMWSETAUkNoG+dWc=",
         "owner": "nexu-io",
         "repo": "open-design",
-        "rev": "07258801b9e4ae80553816bb1606af7aa9a63dff",
+        "rev": "de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf",
         "type": "github"
       },
       "original": {
@@ -800,11 +800,11 @@
     "source_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1791038064,
-        "narHash": "sha256-zrCDYJL0zC5OFWWRxXBCiEqFYm6xziTLOh1jGeMJ/a8=",
+        "lastModified": 1796548297,
+        "narHash": "sha256-T7znVUhrfh7gRHnOSHG/yAQoAnMo9+C19U1zaRk+mFU=",
         "owner": "responsively-org",
         "repo": "responsively-app",
-        "rev": "b23488fce1de2a48971624f134f7f0afcec68ecf",
+        "rev": "299d0530dfd2f4d729d5b5cba61ed81a7617b757",
         "type": "github"
       },
       "original": {
@@ -871,11 +871,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794425269,
-        "narHash": "sha256-f/SgnLIvAkf6wKZW1+LDwM2MMZFDabWIPR3cOe15lPk=",
+        "lastModified": 1796391151,
+        "narHash": "sha256-DKwkugl1pI6wDaXPCgw98XPpTCxkWUOP1FF7t06NyLE=",
         "owner": "Fractal-Tess",
         "repo": "t3code-flake",
-        "rev": "084bb83811ca02dfe0cd82a1259c9c8eb5357b84",
+        "rev": "b740ad5167ced9810cdf8961a4d46f359e037568",
         "type": "github"
       },
       "original": {
@@ -907,11 +907,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795031200,
-        "narHash": "sha256-XTM6+95WojvpivRp1VQIhPmvTWCyjONCbMahOfDdCfI=",
+        "lastModified": 1796204963,
+        "narHash": "sha256-4+zFBwRx6akDkjm1361gMvdo4HYLHeINE4Tmw0WoUNU=",
         "owner": "Fractal-Tess",
         "repo": "vencord-flake",
-        "rev": "e827d2b6f68290007473f568c8657e1562022bed",
+        "rev": "3fa28f9038db2005bdaad40c0364d4430d7d8a19",
         "type": "github"
       },
       "original": {
@@ -927,11 +927,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795092044,
-        "narHash": "sha256-TQSFvS8xBayCAcyAdt1q3dLvMXsNRNzNJ9GP8Vj9Uok=",
+        "lastModified": 1796204550,
+        "narHash": "sha256-x9PHh46+PsqSYe9EcUiHojm86qC9q1JZP9eHeKtB82g=",
         "owner": "Fractal-Tess",
         "repo": "viber-flake",
-        "rev": "09b61ec4f2e56f9c83550bd1a5778d305ecdb977",
+        "rev": "9b483c82ffcdef7f276a77781685d19007d65ae5",
         "type": "github"
       },
       "original": {

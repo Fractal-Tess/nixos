@@ -1,6 +1,8 @@
 final: prev:
 let
-  version = "9724";
+  version = "1.1.1";
+  buildNumber = "12977";
+  buildCommit = "1579b02";
 in
 {
   llama-cpp-cuda =
@@ -19,26 +21,32 @@ in
         src = prev.fetchFromGitHub {
           owner = "ggml-org";
           repo = "llama.cpp";
-          tag = "b${version}";
-          hash = "sha256-VOkQGsM36hRgN190DL5IgtFG28xa47CFDhmhkwMfRgo=";
-          leaveDotGit = true;
-          postFetch = ''
-            git -C "$out" rev-parse --short HEAD > "$out/COMMIT"
-            find "$out" -name .git -print0 | xargs -0 rm -rf
-          '';
+          tag = "v${version}";
+          hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
         };
-        npmDepsHash = "sha256-0dctM/apI3ysMIEVBaBXO9hZMWskpJpNpOws1gwiOYc=";
-        # nixpkgs patches a test file of its own llama.cpp release; the patch
-        # does not apply to the pinned tag and is not needed by it.
-        patches = [ ];
+        npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+        preConfigure = ''
+          pushd ${old.npmRoot}
+          LLAMA_BUILD_NUMBER=${buildNumber} npm run build
+          popd
+        '';
         # The pinned tag's test suite downloads models, which the build
         # sandbox cannot do.
         doCheck = false;
         cmakeFlags =
           let
-            keepFlag = flag: !(final.lib.hasInfix "CMAKE_CUDA_ARCHITECTURES" flag);
+            replacedFlags = [
+              "CMAKE_CUDA_ARCHITECTURES"
+              "LLAMA_BUILD_NUMBER"
+              "LLAMA_BUILD_COMMIT"
+            ];
+            keepFlag = flag: !(final.lib.any (name: final.lib.hasPrefix "-D${name}:" flag) replacedFlags);
           in
           (builtins.filter keepFlag old.cmakeFlags)
-          ++ [ (final.lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" "86") ];
+          ++ [
+            (final.lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" "86")
+            (final.lib.cmakeFeature "LLAMA_BUILD_NUMBER" buildNumber)
+            (final.lib.cmakeFeature "LLAMA_BUILD_COMMIT" buildCommit)
+          ];
       });
 }
