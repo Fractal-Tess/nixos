@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# ft-motd — fractal-tess login banner
+#
+# Prints a Sierpinski mark beside a live host summary. One script for the whole
+# fleet: NixOS hosts render it into users.motdFile from a timer, Debian and
+# Ubuntu hosts run it from /etc/update-motd.d at each SSH login.
+#
+# Needs only bash, coreutils, gawk and iproute2. Set NO_COLOR to drop colour.
+
+set -u
+
+if [[ -n "${NO_COLOR:-}" ]]; then
+  c() { :; }
+else
+  c() { printf '\033[38;2;%sm' "$1"; }
+fi
+r=$'\033[0m'
+[[ -n "${NO_COLOR:-}" ]] && r=""
+
+# Palette: violet into cyan for the mark, quiet greys for text.
+ink="236;236;241"
+dim="113;113;122"
+faint="63;63;70"
+ok="94;234;212"
+warn="250;204;21"
+bad="248;113;113"
+grad=("196;181;253" "167;139;250" "139;92;246" "124;58;237" "99;102;241" "59;130;246" "14;165;233" "34;211;238")
+
+#============================================================================
+# FACTS
+#============================================================================
+host=$(</proc/sys/kernel/hostname)
+kernel=$(uname -r)
+arch=$(uname -m)
+
+os="Linux"
+if [[ -r /etc/os-release ]]; then
+  # shellcheck disable=SC1091
+  os=$(. /etc/os-release && printf '%s' "${PRETTY_NAME:-$NAME}")
+fi
+
+read -r up _ </proc/uptime
+up=${up%.*}
+d=$((up / 86400)) h=$((up % 86400 / 3600)) m=$((up % 3600 / 60))
+uptime_s=""
+((d > 0)) && uptime_s+="${d}d "
+((d > 0 || h > 0)) && uptime_s+="${h}h "
+uptime_s+="${m}m"
+
+read -r l1 l5 l15 _ </proc/loadavg
+cores=$(nproc 2>/dev/null || echo 1)
+
+read -r mem_total mem_avail < <(awk '/^MemTotal:/{t=$2} /^MemAvailable:/{a=$2} END{print t, a}' /proc/meminfo)
+mem_used=$((mem_total - mem_avail))
+
+read -r disk_total disk_used < <(df -Pk / | awk 'NR==2{print $2, $3}')
+
+mesh_ip=$(ip -4 -o addr show wt0 2>/dev/null | awk '{split($4,a,"/"); print a[1]; exit}')
+
+# The NetBird name is what the fleet dials, so prefer it over the system
+# hostname (cloud VMs keep names like instance-20260819-1547). The machine's
+# own fqdn is the last one in the JSON; the earlier ones belong to its peers.
+mesh_fqdn=""
+if [[ -n "$mesh_ip" ]] && command -v netbird >/dev/null 2>&1; then
+  mesh_fqdn=$(netbird status --json 2>/dev/null | grep -o '"fqdn": *"[^"]*"' | tail -n 1 | sed 's/.*"\([^"]*\)"$/\1/' || true)
+fi
+[[ -n "$mesh_fqdn" ]] && host=${mesh_fqdn%%.*}
+lan_ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<NF;i++) if($i=="src"){print $(i+1); exit}}')
+
+#============================================================================
+# HELPERS
+#============================================================================
+gib() { awk -v k="$1" 'BEGIN{ v=k/1048576; printf (v>=100 ? "%.0fG" : "%.1fG"), v }'; }
+
+bar() {
+  local used=$1 total=$2 width=18 pct fill col i out=""
+  ((total > 0)) || total=1
+  pct=$((used * 100 / total))
+  fill=$((used * width / total))
+  ((fill == 0 && used > 0)) && fill=1
+  if ((pct >= 90)); then col=$bad; elif ((pct >= 75)); then col=$warn; else col=$ok; fi
+  out+="$(c "$col")"
+  for ((i = 0; i < fill; i++)); do out+="━"; done
+  out+="$(c "$faint")"
+  for ((i = fill; i < width; i++)); do out+="━"; done
+  printf '%s%s %s%3d%%%s' "$out" "$r" "$(c "$dim")" "$pct" "$r"
+}
+
+row() { printf '%s%-7s%s %s' "$(c "$dim")" "$1" "$r" "$2"; }
+
+#============================================================================
+# LINES
+#============================================================================
+load_col=$ok
+awk -v l="$l1" -v n="$cores" 'BEGIN{exit !(l > n)}' && load_col=$warn
+
+mesh="$(c "$faint")offline${r}"
+[[ -n "$mesh_ip" ]] && mesh="$(c "$ink")${mesh_fqdn:-$host}${r} $(c "$dim")${mesh_ip}${r}"
+
+info=(
+  "$(c "$dim")fractal-tess ${r}$(c "$faint")//${r} $(c "$ink")${host}${r}"
+  "$(c "$faint")────────────────────────────────────────${r}"
+  "$(row os "$(c "$ink")${os}${r} $(c "$dim")${arch}${r}")"
+  "$(row kernel "$(c "$ink")${kernel}${r}")"
+  "$(row up "$(c "$ink")${uptime_s}${r}  $(c "$dim")load${r} $(c "$load_col")${l1}${r} $(c "$dim")${l5} ${l15}${r}")"
+  "$(row memory "$(bar "$mem_used" "$mem_total") $(c "$dim")$(gib "$mem_used") / $(gib "$mem_total")${r}")"
+  "$(row disk "$(bar "$disk_used" "$disk_total") $(c "$dim")$(gib "$disk_used") / $(gib "$disk_total")${r}")"
+  "$(row mesh "$mesh")"
+)
+[[ -n "$lan_ip" ]] && info+=("$(row lan "$(c "$dim")${lan_ip}${r}")")
+
+#============================================================================
+# RENDER
+#============================================================================
+# Sierpinski triangle from Pascal's triangle mod 2, eight rows tall.
+rows=8
+printf '\n'
+for ((y = 0; y < ${#info[@]} || y < rows; y++)); do
+  line=""
+  if ((y < rows)); then
+    line+="$(printf '%*s' $((rows - 1 - y)) '')"
+    line+="$(c "${grad[y]}")"
+    for ((x = 0; x <= y; x++)); do
+      if (((x & y) == x)); then line+="▲"; else line+=" "; fi
+      ((x < y)) && line+=" "
+    done
+    line+="$r$(printf '%*s' $((rows - 1 - y)) '')"
+  else
+    line+="$(printf '%*s' $((rows * 2 - 1)) '')"
+  fi
+  printf '  %s    %s\n' "$line" "${info[y]:-}"
+done
+printf '\n'
