@@ -166,13 +166,18 @@
         "sbc_xq"
         "aac"
       ];
-      # No HFP/HSP gateway: the speaker hangs mid HFP handshake (right after
-      # AT+CIND) and drops the link before A2DP comes up. Music-only roles.
       "bluez5.roles" = [
         "a2dp_sink"
         "a2dp_source"
+        "hfp_ag"
       ];
     };
+    "monitor.bluez.rules" = [
+      {
+        matches = [ { "device.name" = "bluez_card.74_68_59_F2_55_5C"; } ];
+        actions.update-props."bluetooth.disable-autoswitch" = true;
+      }
+    ];
   };
 
   # Unblock bluetooth rfkill soft-block on boot (systemd-rfkill restores off state otherwise)
