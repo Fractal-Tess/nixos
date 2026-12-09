@@ -231,7 +231,10 @@
         guiUser = "vgfractal";
         guiPasswordFile = "/home/fractal-tess/.config/secrets/syncthing/pass";
         claude = {
-          devices = [ "vd" ];
+          devices = [
+            "vd"
+            "rpi4"
+          ];
           # Refresh order across hosts: vd, then kiwi.
           refreshBeforeMinutes = 60;
           repairAfterMinutes = 6;
@@ -240,6 +243,10 @@
         codex.refreshBeforeHours = 68;
         settings = {
           devices = {
+            rpi4 = {
+              id = "3HSM7FA-L5HS5NJ-6OHVPUN-P3PBU5R-7GCHWE7-PQ4ZM6S-Y6J2PK6-FPFA6AM";
+              addresses = [ "tcp://rpi4.netbird.cloud" ];
+            };
             "vd" = {
               id = "EMPKFGK-UVXVPWQ-U2XOBDT-GIBZPXG-CTFEFFC-AV3OFNI-ZOCPY3M-UHOSCQ6";
               addresses = [ "tcp://vd.netbird.cloud" ];
