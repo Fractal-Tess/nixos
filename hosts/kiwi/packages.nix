@@ -174,6 +174,7 @@
     cliproxyapi # Proxy for using AI CLI subscriptions as APIs
     opencode # OpenCode terminal coding assistant
     cursor-cli # Command-line interface for Cursor AI editor
+    antigravity-cli # Google Antigravity terminal agent (agy)
 
     # Testing/Automation
     playwright-driver.browsers # Playwright browsers for e2e testing and agent-browser
