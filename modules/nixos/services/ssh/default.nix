@@ -37,7 +37,7 @@ in
     settings = {
       PermitRootLogin = mkOption {
         type = types.str;
-        default = "prohibit-password";
+        default = "no";
         description = "Permit root login.";
       };
       PasswordAuthentication = mkOption {
