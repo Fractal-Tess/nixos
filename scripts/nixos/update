@@ -1,19 +1,19 @@
 #!/usr/bin/env fish
 # update — NixOS Flake Update Manager
 #
-# Rebuilds the NixOS configuration, stages local changes, generates an AI
+# Applies the host configuration, stages local changes, generates an AI
 # commit message in the background, commits, and pushes to remote. Handles
 # remote divergence via stash+rebase. Displays a startup banner with system
 # and repository status.
 #
 # Environment:
-#   NIXOS_UPDATE_NO_GIT=1   Skip all git operations (rebuild only)
+#   NIXOS_UPDATE_NO_GIT=1   Switch locally without fetching, committing or pushing
 #   NIXOS_UPDATE_DIR         Override the flake checkout directory
-#   NIXOS_UPDATE_HOST        Override the target NixOS hostname
+#   NIXOS_UPDATE_HOST        Override the target hostname
 #   NIXOS_UPDATE_NO_FLEET=1  Do not update the other configured hosts
 #   NIXOS_UPDATE_FLEET_CHILD Internal flag that prevents recursive fan-out
 #
-# Dependencies: git, sudo, nixos-rebuild, claude (for AI commit messages)
+# Dependencies: fish, git and either nixos-rebuild or home-manager
 # Usage: update [--hosts all|local|<host>[,<host>...]] [--help|-h]
 
 set -l NIXOS_DIR /home/fractal-tess/nixos
@@ -26,7 +26,7 @@ if set -q NIXOS_UPDATE_HOST
 end
 set -l OPENROUTER_KEY_FILE "$HOME/.config/secrets/openrouter_api_key"
 set -l OPENROUTER_MODEL openai/gpt-5-nano
-set -l FLEET_HOSTS vd kiwi
+set -l FLEET_HOSTS vd kiwi rpi4
 set -l DEPLOYED_REVISION_FILE "$HOME/.local/state/nixos-update/deployed-revision"
 # Global so helper functions can access it. The script runs in its own process.
 # Avoid PATH-injected sudo shims that can silently skip nixos-rebuild switch.
@@ -76,6 +76,14 @@ function _log_dim
     printf "$DIM%s$NC\n" "$argv"
 end
 
+function _current_generation
+    if test "$argv[1]" = rpi4
+        home-manager generations | awk 'NR == 1 {print $5}'
+    else
+        "$SUDO_BIN" nixos-rebuild list-generations 2>/dev/null | awk '/True/ {print $1}'
+    end
+end
+
 # ── Help ──────────────────────────────────────────────────────────────────────
 if not argparse --name=update h/help 'hosts=' -- $argv
     exit 2
@@ -91,7 +99,7 @@ if set -q _flag_help
     echo "  2. Fetch remote, pull/rebase if behind (stash local changes if needed)"
     echo "  3. Stage all local changes"
     echo "  4. Generate AI commit message (background, via OpenRouter API)"
-    echo "  5. Run: sudo nixos-rebuild switch --flake ~/nixos"
+    echo "  5. Switch NixOS on Kiwi and VD, or Home Manager on rpi4"
     echo "  6. Commit staged changes with AI message"
     echo "  7. Push to remote"
     echo "  8. Display success summary"
@@ -99,16 +107,16 @@ if set -q _flag_help
     echo "Options:"
     echo "  --hosts all             This host, then every other fleet host (default)"
     echo "  --hosts local           Only this host"
-    echo "  --hosts kiwi            This host, then only the listed hosts"
+    echo "  --hosts rpi4            This host, then rpi4"
     echo "  This host is always rebuilt first: a commit is pushed only after it builds."
     echo ""
     echo "Environment:"
-    echo "  NIXOS_UPDATE_NO_GIT=1   Skip all git operations (rebuild only)"
+    echo "  NIXOS_UPDATE_NO_GIT=1   Switch locally without fetching, committing or pushing"
     echo "  NIXOS_UPDATE_DIR         Override the flake checkout directory"
-    echo "  NIXOS_UPDATE_HOST        Override the target NixOS hostname"
+    echo "  NIXOS_UPDATE_HOST        Override the target hostname"
     echo "  NIXOS_UPDATE_NO_FLEET=1  Same as --hosts local"
     echo ""
-    echo "Dependencies: git, sudo, nixos-rebuild, curl (for AI messages)"
+    echo "On rpi4, edit hosts/rpi4/flake.nix to manage home.packages."
     exit 0
 end
 
@@ -147,8 +155,8 @@ if not test -d "$NIXOS_DIR"
 end
 
 set NIXOS_DIR (realpath -e "$NIXOS_DIR")
-if not contains -- "$TARGET_HOST" kiwi vd
-    _log_error "Unsupported NixOS target: $TARGET_HOST"
+if not contains -- "$TARGET_HOST" $FLEET_HOSTS
+    _log_error "Unsupported target: $TARGET_HOST"
     exit 1
 end
 if test "$TARGET_HOST" != (hostname -s)
@@ -159,7 +167,12 @@ if not test -f "$NIXOS_DIR/flake.nix"
     _log_error "flake.nix not found in: $NIXOS_DIR"
     exit 1
 end
-if not test -x "$SUDO_BIN"
+if test "$TARGET_HOST" = rpi4
+    if not command -q home-manager; or not test -f "$NIXOS_DIR/hosts/rpi4/flake.nix"
+        _log_error "rpi4 requires Home Manager and hosts/rpi4/flake.nix"
+        exit 1
+    end
+else if not test -x "$SUDO_BIN"
     _log_error "Trusted sudo wrapper not found: $SUDO_BIN"
     exit 1
 end
@@ -192,7 +205,7 @@ function _show_banner
     set -l branch (git branch --show-current 2>/dev/null; or echo "unknown")
     set -l total_commits (git rev-list --count HEAD 2>/dev/null; or echo "0")
     set -l local_changes_count (git status --porcelain 2>/dev/null | grep -c . 2>/dev/null; or echo "0")
-    set -l current_gen ("$SUDO_BIN" nixos-rebuild list-generations 2>/dev/null | grep "True" | awk '{print $1}'; or echo "?")
+    set -l current_gen (_current_generation "$host_name")
 
     # ASCII art banner (matches banner.ts exactly)
     printf "\033[38;2;82;119;195m       ◢██◣\033[38;2;127;183;255m   ◥███◣  ◢██◣\n"
@@ -445,23 +458,32 @@ except:
     set commit_msg_pid $last_pid
 end
 
-# ── NixOS rebuild ─────────────────────────────────────────────────────────────
-_log_step "Rebuilding NixOS configuration..."
+# ── Switch host configuration ────────────────────────────────────────────────
+_log_step "Applying configuration..."
 
 set -l host_name $TARGET_HOST
 _log_info "Host: $host_name"
-_log_info "Flake: $NIXOS_DIR#$host_name"
+set -l host_flake "$NIXOS_DIR"
+if test "$host_name" = rpi4
+    set host_flake "$NIXOS_DIR/hosts/rpi4"
+end
+_log_info "Flake: $host_flake#$host_name"
 echo ""
 printf "$DIM─────────────────────────────────────────────────────────────$NC\n"
 
-# Fetch flake inputs as the user first. Private git+ssh inputs (Gitadel on
-# vd) need the user's SSH key and known_hosts; root has neither, but finds
-# the locked sources already in the store afterwards.
-nix flake archive "path:$NIXOS_DIR" >/dev/null
-or _log_warning "Could not prefetch flake inputs as $USER; the rebuild will fetch them as root"
-
-"$SUDO_BIN" nixos-rebuild switch --flake "path:$NIXOS_DIR#$host_name" --impure
-set -l rebuild_status $status
+set -l rebuild_status
+if test "$host_name" = rpi4
+    set -lx NIX_CONFIG "$NIX_CONFIG"\n"extra-experimental-features = nix-command flakes"
+    home-manager switch --flake "path:$host_flake#$host_name"
+    set rebuild_status $status
+else
+    # Private git+ssh inputs need the user's SSH key and known_hosts. Fetch
+    # them as the user so the root rebuild can reuse the locked store paths.
+    nix flake archive "path:$host_flake" >/dev/null
+    or _log_warning "Could not prefetch flake inputs as $USER; the rebuild will fetch them as root"
+    "$SUDO_BIN" nixos-rebuild switch --flake "path:$host_flake#$host_name" --impure
+    set rebuild_status $status
+end
 
 printf "$DIM─────────────────────────────────────────────────────────────$NC\n"
 echo ""
@@ -480,12 +502,12 @@ if test $rebuild_status -ne 0
         kill $commit_msg_pid 2>/dev/null
     end
     rm -f "$commit_msg_file"
-    _log_error "NixOS rebuild failed! Check the output above and fix the issues."
+    _log_error "Configuration switch failed on $host_name."
     exit 1
 end
 
-_log_success "NixOS rebuild completed successfully"
-set -l new_gen ("$SUDO_BIN" nixos-rebuild list-generations 2>/dev/null | grep "True" | awk '{print $1}'; or echo "unknown")
+_log_success "Configuration switched successfully"
+set -l new_gen (_current_generation "$host_name")
 _log_info "Current generation: $new_gen"
 
 # Reloading Hyprland's monitor config can re-enable an internal display while
@@ -556,11 +578,11 @@ else
     _log_info "Configuration rebuilt successfully, no new commits needed"
 end
 
-# Record only revisions that actually completed nixos-rebuild switch. On the
+# Record only clean revisions that actually switched successfully. On the
 # authoring host, staged changes are committed first so the marker identifies
 # the exact source revision represented by the running system.
 set -l deployed_revision (git rev-parse HEAD 2>/dev/null)
-if test -n "$deployed_revision"
+if test -n "$deployed_revision"; and test -z "$(git status --porcelain)"
     mkdir -p (dirname "$DEPLOYED_REVISION_FILE")
     printf "%s\n" "$deployed_revision" >"$DEPLOYED_REVISION_FILE"
 end
@@ -622,7 +644,7 @@ end
 # ── Summary ───────────────────────────────────────────────────────────────────
 _log_header "Update Complete"
 
-set -l summary_gen ("$SUDO_BIN" nixos-rebuild list-generations 2>/dev/null | grep "True" | awk '{print $1}'; or echo "?")
+set -l summary_gen (_current_generation "$TARGET_HOST")
 set -l last_commit_line (git log -1 --pretty=format:"%h - %s" 2>/dev/null; or echo "None")
 
 printf "$GREEN"
@@ -651,6 +673,10 @@ end
 echo ""
 
 printf "  $BOLD Recent Generations:$NC\n"
+if test "$TARGET_HOST" = rpi4
+    home-manager generations | head -5
+    exit 0
+end
 printf "  $DIM  %-4s  %-19s  %s$NC\n" Gen Built Commit
 
 set -l gen_lines ("$SUDO_BIN" nixos-rebuild list-generations 2>/dev/null | tail -n +2 | grep -v '^$' | head -5)
