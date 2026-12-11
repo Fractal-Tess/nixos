@@ -17,34 +17,10 @@
     {
       homeConfigurations.rpi4 = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
+        extraSpecialArgs.username = "fractal-tess";
         modules = [
-          {
-            home.username = "fractal-tess";
-            home.homeDirectory = "/home/fractal-tess";
-            home.stateVersion = "26.05";
-            home.packages = with pkgs; [
-              bat
-              btop
-              bun
-              curl
-              direnv
-              eza
-              fd
-              fzf
-              git
-              jq
-              neovim
-              nodejs_22
-              ripgrep
-              tmux
-              uv
-              yt-dlp
-              zellij
-              zoxide
-            ];
-            programs.home-manager.enable = true;
-            targets.genericLinux.enable = true;
-          }
+          ./home.nix
+          { targets.genericLinux.enable = true; }
         ];
       };
     };
