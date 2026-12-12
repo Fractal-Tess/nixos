@@ -1,7 +1,10 @@
 { username, ... }:
 
 {
-  imports = [ ./packages.nix ];
+  imports = [
+    ./packages.nix
+    ./rustfs.nix
+  ];
 
   home = {
     inherit username;

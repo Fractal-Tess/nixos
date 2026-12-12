@@ -1,0 +1,12 @@
+[Unit]
+Description=Raspberry Pi backup hard drive
+JobTimeoutSec=20s
+
+[Mount]
+What=/dev/disk/by-uuid/afc07c5c-4ae0-41c5-8c28-4ac771e222ba
+Where=/mnt/backup
+Type=ext4
+Options=noatime,nodev,nosuid
+
+[Install]
+WantedBy=multi-user.target
