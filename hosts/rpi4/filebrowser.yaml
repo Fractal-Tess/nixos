@@ -1,0 +1,35 @@
+http:
+  listen: 100.91.32.26
+  port: 8090
+  disableWebDAV: true
+
+server:
+  database:
+    path: filebrowser.sqlite
+  cacheDir: cache
+  disableUpdateCheck: true
+  sources:
+    - path: /files
+      name: HDD Review
+      config:
+        defaultEnabled: true
+        private: true
+        defaultPermissions:
+          view: true
+          download: true
+          create: false
+          modify: false
+          delete: false
+        rules:
+          - folderPath: /
+            viewable: true
+            ignoreSymlinks: true
+
+auth:
+  adminUsername: rpi4-review
+  methods:
+    password:
+      enabled: true
+
+frontend:
+  name: rpi4 HDD Review

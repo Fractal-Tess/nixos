@@ -7,7 +7,7 @@
     curl
     eza
     fd
-    filebrowser
+    filebrowser-quantum
     fzf
     jq
     neovim

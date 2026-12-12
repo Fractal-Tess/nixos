@@ -4,7 +4,7 @@ RequiresMountsFor=/mnt/backup
 BindsTo=mnt-backup.mount
 After=mnt-backup.mount netbird.service
 AssertPathIsMountPoint=/mnt/backup
-AssertFileNotEmpty=/mnt/backup/.filebrowser/filebrowser.db
+AssertFileNotEmpty=/mnt/backup/.filebrowser/filebrowser.sqlite
 StartLimitIntervalSec=0
 
 [Service]
@@ -12,16 +12,18 @@ User=fractal-tess
 Group=fractal-tess
 RootDirectory=/srv/rpi4-file-review
 BindReadOnlyPaths=/nix/store
-BindReadOnlyPaths=/home/fractal-tess/.nix-profile/bin/filebrowser:/filebrowser
-BindReadOnlyPaths="/mnt/backup/backup:/files/Backups/Service Backups"
-BindReadOnlyPaths="/mnt/backup/next-cloud-bak:/files/Backups/Nextcloud Backup"
+BindReadOnlyPaths=/home/fractal-tess/.nix-profile/bin/filebrowser-quantum:/filebrowser
+BindReadOnlyPaths=/etc/rpi4-filebrowser.yaml:/config.yaml
+BindReadOnlyPaths=/mnt/backup/backup:"/files/Backups/Service Backups"
+BindReadOnlyPaths=/mnt/backup/next-cloud-bak:"/files/Backups/Nextcloud Backup"
 BindReadOnlyPaths=/mnt/backup/documents:/files/Documents
 BindReadOnlyPaths=/mnt/backup/dev:/files/Projects/Development
-BindReadOnlyPaths="/mnt/backup/Diplome Project:/files/Projects/Diploma Project"
+BindReadOnlyPaths="/mnt/backup/Diplome Project":"/files/Projects/Diploma Project"
 BindPaths=/mnt/backup/.filebrowser:/state
 NoNewPrivileges=yes
 UMask=0077
-ExecStart=/filebrowser --database /state/filebrowser.db --root /files --address 100.91.32.26 --port 8090 --disableExec
+WorkingDirectory=/state
+ExecStart=/filebrowser -c /config.yaml
 Restart=on-failure
 RestartSec=15s
 
