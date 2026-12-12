@@ -7,6 +7,7 @@
     curl
     eza
     fd
+    filebrowser
     fzf
     jq
     neovim
