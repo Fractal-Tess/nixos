@@ -4,6 +4,7 @@
   imports = [
     ./packages.nix
     ./rustfs.nix
+    ./vaultwarden.nix
   ];
 
   home = {
