@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./flaresolverr.nix
     ./packages.nix
     ./rustfs.nix
     ./vaultwarden.nix

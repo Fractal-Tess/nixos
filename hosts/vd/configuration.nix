@@ -314,6 +314,13 @@
     pkgs.xdotool
   ];
 
+  services.flaresolverr.enable = true;
+  systemd.services.flaresolverr.environment = {
+    HOST = "100.91.0.2";
+    TEST_URL = "https://example.com/";
+  };
+  networking.firewall.interfaces.wt0.allowedTCPPorts = [ 8191 ];
+
   networking.firewall = {
     allowedTCPPorts = [
       631

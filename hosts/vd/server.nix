@@ -136,20 +136,8 @@ in
     };
 
   #============================================================================
-  # DOKPLOY REMOTE SERVER
+  # RUSTFS
   #============================================================================
-
-  # Dokploy on Oracle deploys the "vd" project (InfluxDB, cloudflared)
-  # here over SSH as this user. Its key lives in /home/dokploy/.ssh.
-  users.users.dokploy = {
-    isNormalUser = true;
-    description = "Dokploy service user";
-    uid = 1002;
-    home = "/home/dokploy";
-    createHome = true;
-    shell = pkgs.bash;
-    extraGroups = [ "docker" ];
-  };
 
   users.groups.rustfs.gid = 10001;
   users.users.rustfs = {

@@ -1,7 +1,7 @@
 {
   fonts = {
     sans = "Adwaita Sans";
-    mono = "JetBrainsMono Nerd Font";
+    mono = "CaskaydiaCove Nerd Font";
     display = "Adwaita Sans";
   };
 
