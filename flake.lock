@@ -227,11 +227,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796596935,
-        "narHash": "sha256-R7weAtkMxRUs/DYTDRu3z5N7FqYHXt5A5WgHVhgFsSE=",
+        "lastModified": 1797141449,
+        "narHash": "sha256-P9vLvpR86ZyjlmQjIrrPt71uhS5KATgSvakYFAWW3Ww=",
         "owner": "Fractal-Tess",
         "repo": "gitadel",
-        "rev": "9fce6bef3ca0a201c49a939461f3a604b8933d45",
+        "rev": "218e2311ed2783b0dcfc63f665a7d6c79459b24b",
         "type": "github"
       },
       "original": {
