@@ -21,7 +21,6 @@
 
     # Custom NixOS modules
     ../../modules/nixos/default.nix
-    ../../modules/nixos/services/gitadel-private-https.nix
 
     # Personal application configuration
     ./applications.nix
